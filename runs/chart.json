@@ -1,0 +1,36 @@
+{
+  "title": "On-time rate by airline (Nov 26-30, 2025)",
+  "unit": "%",
+  "labels": [
+    "Envoy Air",
+    "JetBlue Airways",
+    "Allegiant Air",
+    "American Airlines",
+    "SkyWest Airlines",
+    "PSA Airlines",
+    "Republic Airways",
+    "Spirit Airlines",
+    "United Airlines",
+    "Frontier Airlines",
+    "Southwest Airlines",
+    "Hawaiian Airlines",
+    "Delta Air Lines",
+    "Alaska Airlines"
+  ],
+  "values": [
+    62.91,
+    64.25,
+    65.27,
+    66.38,
+    66.7,
+    67.25,
+    68.46,
+    69.74,
+    70.14,
+    71.51,
+    73.39,
+    77.29,
+    78.57,
+    79.57
+  ]
+}

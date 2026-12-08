@@ -1,0 +1,26 @@
+{
+  "q1": {
+    "answer": "20700",
+    "sql": "SELECT COUNT(*) AS completed_flights\nFROM (SELECT DISTINCT * FROM flights)\nWHERE cancelled = 0\n  AND diverted = 0\n  AND flight_date = '2025-11-30';\n"
+  },
+  "q2": {
+    "answer": "70.76",
+    "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN cancelled = 0 AND diverted = 0 AND arr_delay < 15 THEN 1 ELSE 0 END) / COUNT(*), 2) AS on_time_rate\nFROM (SELECT DISTINCT * FROM flights)\nWHERE flight_date BETWEEN '2025-11-26' AND '2025-11-30';\n"
+  },
+  "q3": {
+    "answer": "Envoy Air",
+    "sql": "SELECT a.airline_name,\n       ROUND(100.0 * SUM(CASE WHEN f.cancelled = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS cancellation_rate\nFROM (SELECT DISTINCT * FROM flights) f\nJOIN airlines a ON f.airline_code = a.airline_code\nWHERE f.flight_date BETWEEN '2025-11-26' AND '2025-11-30'\nGROUP BY a.airline_name\nHAVING COUNT(*) >= 1000\nORDER BY cancellation_rate DESC\nLIMIT 1;\n"
+  },
+  "q4": {
+    "answer": "23.12",
+    "sql": "SELECT ROUND(AVG(MAX(arr_delay, 0)), 2) AS avg_arr_delay\nFROM (SELECT DISTINCT * FROM flights)\nWHERE cancelled = 0\n  AND diverted = 0\n  AND arr_delay IS NOT NULL\n  AND flight_date BETWEEN '2025-11-26' AND '2025-11-30';\n"
+  },
+  "q5": {
+    "answer": "ORD",
+    "sql": "SELECT origin, COUNT(*) AS scheduled_departures\nFROM (SELECT DISTINCT * FROM flights)\nWHERE flight_date BETWEEN '2025-11-26' AND '2025-11-30'\nGROUP BY origin\nORDER BY scheduled_departures DESC\nLIMIT 1;\n"
+  },
+  "q6": {
+    "answer": "ORD-SEA",
+    "sql": "SELECT origin || '-' || dest AS route, ROUND(AVG(MAX(arr_delay, 0)), 2) AS avg_arr_delay\nFROM (SELECT DISTINCT * FROM flights)\nWHERE cancelled = 0\n  AND diverted = 0\n  AND arr_delay IS NOT NULL\n  AND flight_date BETWEEN '2025-11-26' AND '2025-11-30'\nGROUP BY origin, dest\nHAVING COUNT(*) >= 50\nORDER BY avg_arr_delay DESC\nLIMIT 1;\n"
+  }
+}

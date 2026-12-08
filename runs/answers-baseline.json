@@ -1,0 +1,26 @@
+{
+  "q1": {
+    "answer": "20700",
+    "sql": "SELECT COUNT(*) AS completed_flights\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL\n  AND cancelled = 0\n  AND diverted = 0\n  AND flight_date = '2025-11-30';\n"
+  },
+  "q2": {
+    "answer": "73.03",
+    "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN arr_delay < 15 THEN 1 ELSE 0 END) / COUNT(*), 2) AS on_time_rate\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL\n  AND flight_date BETWEEN '2025-11-26' AND '2025-11-30';\n"
+  },
+  "q3": {
+    "answer": "SkyWest Airlines",
+    "sql": "SELECT a.airline_name, COUNT(*) AS cancellations\nFROM (SELECT DISTINCT * FROM flights) f\nJOIN airlines a ON f.airline_code = a.airline_code\nWHERE f.cancelled = 1\n  AND f.flight_date BETWEEN '2025-11-26' AND '2025-11-30'\nGROUP BY a.airline_name\nORDER BY cancellations DESC\nLIMIT 1;\n"
+  },
+  "q4": {
+    "answer": "14.91",
+    "sql": "SELECT ROUND(AVG(arr_delay), 2) AS avg_arr_delay\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL\n  AND cancelled = 0\n  AND diverted = 0\n  AND flight_date BETWEEN '2025-11-26' AND '2025-11-30';\n"
+  },
+  "q5": {
+    "answer": "DEN",
+    "sql": "SELECT origin, COUNT(*) AS departures\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL\n  AND flight_date BETWEEN '2025-11-26' AND '2025-11-30'\nGROUP BY origin\nORDER BY departures DESC\nLIMIT 1;\n"
+  },
+  "q6": {
+    "answer": "ORD-SEA",
+    "sql": "SELECT origin || '-' || dest AS route, ROUND(AVG(arr_delay), 2) AS avg_arr_delay\nFROM (SELECT DISTINCT * FROM flights)\nWHERE arr_delay IS NOT NULL\n  AND cancelled = 0\n  AND diverted = 0\n  AND flight_date BETWEEN '2025-11-26' AND '2025-11-30'\nGROUP BY origin, dest\nHAVING COUNT(*) >= 50\nORDER BY avg_arr_delay DESC\nLIMIT 1;\n"
+  }
+}
